@@ -1,3 +1,5 @@
+
+
 # react-all-player
 
 react-all-player is a simple, lightweight, accessible and customizable React media player that supports modern browsers.
@@ -31,9 +33,9 @@ pnpm install react-all-player
 ```
 
 ```jsx
-import ReactAllPlayer from 'react-all-player';
+import Player from 'react-all-player';
 
-<ReactAllPlayer
+<Player
   sources={[
     {
       file: 'https://cdn.plyr.io/static/demo/View_From_A_Blue_Moon_Trailer-1080p.mp4',
@@ -61,10 +63,10 @@ import ReactAllPlayer from 'react-all-player';
 ```
 
 ### For NextJS
-Dynamically import ReactAllPlayer to ensure it's only loaded on the client-side
+Dynamically import Player to ensure it's only loaded on the client-side
 ```jsx
 import dynamic from "next/dynamic";
-const ReactAllPlayer = dynamic(() => import('react-all-player'), {
+const Player = dynamic(() => import('react-all-player'), {
   ssr: false,
 });
 ```
@@ -79,7 +81,7 @@ You can use either the video ID or a full YouTube URL:
 
 ```jsx
 // Using video ID with explicit type
-<ReactAllPlayer
+<Player
   sources={[
     {
       file: 'bTqVqk7FSmY',
@@ -89,7 +91,7 @@ You can use either the video ID or a full YouTube URL:
 />
 
 // Using full YouTube URL (auto-detected)
-<ReactAllPlayer
+<Player
   sources={[
     {
       file: 'https://www.youtube.com/watch?v=bTqVqk7FSmY'
@@ -98,7 +100,7 @@ You can use either the video ID or a full YouTube URL:
 />
 
 // Using short YouTube URL (auto-detected)
-<ReactAllPlayer
+<Player
   sources={[
     {
       file: 'https://youtu.be/bTqVqk7FSmY'
@@ -113,7 +115,7 @@ Similarly, you can use either the video ID or a full Vimeo URL:
 
 ```jsx
 // Using video ID with explicit type
-<ReactAllPlayer
+<Player
   sources={[
     {
       file: '76979871',
@@ -123,7 +125,7 @@ Similarly, you can use either the video ID or a full Vimeo URL:
 />
 
 // Using full Vimeo URL (auto-detected)
-<ReactAllPlayer
+<Player
   sources={[
     {
       file: 'https://vimeo.com/76979871'
@@ -187,9 +189,9 @@ By passing components, the passed components will override default existing comp
 ### Example
 
 ```jsx
-import ReactAllPlayer, { TimeIndicator } from 'react-all-player';
+import Player, { TimeIndicator } from 'react-all-player';
 
-<ReactAllPlayer
+<Player
   {...props}
   components={{
     Controls: () => {
@@ -214,12 +216,12 @@ react-all-player use this [default structure](https://github.com/asadbek064/reac
 To override it, simply pass your own structure as react-all-player's `children`
 
 ```jsx
-import ReactAllPlayer, { Controls, Player, Overlay } from 'react-all-player';
+import Player, { Controls, Player as PlayerComponent, Overlay } from 'react-all-player';
 
-<ReactAllPlayer {...props}>
+<Player {...props}>
   <div>
     <div>
-      <Player />
+      <PlayerComponent />
     </div>
     <div>
       <Controls />
@@ -231,7 +233,7 @@ import ReactAllPlayer, { Controls, Player, Overlay } from 'react-all-player';
       <p>here!</p>
     </div>
   </div>
-</ReactAllPlayer>;
+</Player>;
 ```
 
 ## Methods
@@ -250,4 +252,4 @@ react-all-player supports:
 
 ## Contributing
 
-See the [contribution guidelines](https://github.com/asadbek064/react-all-player/blob/fcb06801a60a8df033832333b990409a090558e9/CONTRIBUTING.md) before creating a pull request.
+See the [contribution guidelines](https://github.com/asadbek064/react-all-player/blob/main/CONTRIBUTING.md) before creating a pull request.
